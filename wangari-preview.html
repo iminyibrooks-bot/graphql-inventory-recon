@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>server.js — Wangari's task</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#1e1e1e; font-family:'Inter',sans-serif; padding:24px; }
+  .editor { max-width:900px; margin:0 auto; background:#1e1e1e; border-radius:8px; overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,0.5); border:1px solid #2d2d2d; }
+  .titlebar { background:#323233; padding:10px 16px; display:flex; align-items:center; gap:8px; }
+  .dot { width:12px; height:12px; border-radius:50%; }
+  .dot.red{background:#ff5f57;} .dot.yellow{background:#febc2e;} .dot.green{background:#28c840;}
+  .filename { margin-left:12px; color:#cccccc; font-size:13px; }
+  .code { padding:16px 0; font-family:'JetBrains Mono',monospace; font-size:13px; line-height:1.8; }
+  .line { display:flex; white-space:pre; }
+  .ln { width:40px; text-align:right; color:#6e7681; padding-right:16px; flex-shrink:0; }
+  .content { color:#d4d4d4; }
+  .kw{color:#c586c0;} .fn{color:#dcdcaa;} .str{color:#ce9178;} .num{color:#b5cea8;} .type{color:#4ec9b0;}
+  .removed { background:rgba(248,81,73,0.15); border-left:3px solid #f85149; }
+  .added { background:rgba(47,111,94,0.2); border-left:3px solid #2f6f5e; }
+  .marker { width:20px; text-align:center; flex-shrink:0; font-weight:700; }
+  .marker.minus { color:#f85149; }
+  .marker.plus { color:#3fb950; }
+  .badge { display:inline-block; background:#2f6f5e; color:white; font-size:10px; font-family:'Inter',sans-serif; font-weight:600; padding:2px 8px; border-radius:10px; margin:12px 0 4px 56px; letter-spacing:0.05em; }
+  .task { color:#969696; font-family:'Inter',sans-serif; font-size:13px; padding:16px 16px 0; }
+</style>
+</head>
+<body>
+<div class="editor">
+  <div class="titlebar">
+    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+    <div class="filename">graph-ql — server.js</div>
+  </div>
+  <div class="task">Wangari's task: widen the simulated stock range inside <code>pollWarehouseAPI()</code></div>
+  <div class="code">
+    <div class="line"><span class="ln">11</span><span class="content"><span class="kw">function</span> <span class="fn">pollWarehouseAPI</span>() {</span></div>
+    <div class="line"><span class="ln">12</span><span class="content">&nbsp;&nbsp;products.<span class="fn">forEach</span>(p => {</span></div>
+
+    <div class="badge">FIND THIS LINE</div>
+    <div class="line removed"><span class="ln">13</span><span class="marker minus">−</span><span class="content">&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">const</span> simulatedStock = <span class="type">Math</span>.<span class="fn">floor</span>(<span class="type">Math</span>.<span class="fn">random</span>() * <span class="num">50</span>);</span></div>
+
+    <div class="badge">CHANGE TO THIS</div>
+    <div class="line added"><span class="ln">13</span><span class="marker plus">+</span><span class="content">&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">const</span> simulatedStock = <span class="type">Math</span>.<span class="fn">floor</span>(<span class="type">Math</span>.<span class="fn">random</span>() * <span class="num">100</span>);</span></div>
+
+    <div class="line"><span class="ln">14</span><span class="content">&nbsp;&nbsp;&nbsp;&nbsp;stockCache[p.id] = simulatedStock;</span></div>
+    <div class="line"><span class="ln">15</span><span class="content">&nbsp;&nbsp;});</span></div>
+    <div class="line"><span class="ln">16</span><span class="content">&nbsp;&nbsp;<span class="type">console</span>.<span class="fn">log</span>(<span class="str">"stock updated at "</span> + <span class="kw">new</span> <span class="type">Date</span>().<span class="fn">toISOString</span>());</span></div>
+    <div class="line"><span class="ln">17</span><span class="content">}</span></div>
+  </div>
+</div>
+</body>
+</html>
