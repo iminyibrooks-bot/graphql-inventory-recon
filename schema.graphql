@@ -8,4 +8,5 @@ type Product {
 type Query {
     products: [Product]
     product(id: ID!): Product
+    stock(id: ID!): Int
 }
