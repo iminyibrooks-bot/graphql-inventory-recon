@@ -8,10 +8,18 @@ const products = [
     { id: '2', name: 'nike air max', price: 19.99 },
     { id: '3', name: 'nike sb dunks', price: 5.99 },
     ];
+let stockCache = {};
 
+function pollWarehouseAPI() {
+  products.forEach(p => {
+    const simulatedStock = Math.floor(Math.random() * 50);
+    stockCache[p.id] = simulatedStock;
+  });
+  console.log("stock updated at " + new Date().toISOString());
+}
 
 pollWarehouseAPI();
-setInterval(pollWarehouseAPI, 30000);
+setInterval(pollWarehouseAPI, 5 * 60 * 1000);
 
     const resolvers = {
     Query: {
